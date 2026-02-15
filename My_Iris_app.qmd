@@ -1,0 +1,49 @@
+---
+title: "My Iris App"
+# format: revealjs
+editor: visual
+format:
+  html:
+    self-contained: true
+---
+
+## My iris App
+
+This app lets you explore the built-in 'iris' dataset through interactive plots.
+
+## Use
+
+You have just to do:
+
+-   choose the variables for the X and Y axes
+-   select the plot type
+
+## Preview
+
+Here just a preview of data.table presented:
+
+```{r}
+library(DT)
+    datatable(iris) %>% formatStyle(
+        "Sepal.Length",
+        backgroundColor = 'lightblue'
+    )
+```
+
+## Graph
+
+Here just a preview of graph presented:
+
+```{r}
+library(DT)
+library(plotly)
+
+    plot_ly() %>%
+        add_trace(x=iris[,"Sepal.Width"],
+                  y=iris[,"Sepal.Length"],
+                  color=iris[,"Species"],
+                  type='scatter', mode='markers') %>%
+        layout(title = 'Scatter Plot',
+               yaxis = list(title="Sepal.Length", zeroline = FALSE),
+               xaxis = list(title="Sepal.Width", zeroline = FALSE))
+```
